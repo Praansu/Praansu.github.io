@@ -1,4 +1,4 @@
-"use client";;
+﻿"use client";;
 import * as React from "react";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Wave Grid Background
- * An interactive 40×40 grid of instanced cubes that ripple with fluid,
+ * An interactive 40├ù40 grid of instanced cubes that ripple with fluid,
  * wave-like motion in response to the cursor (falling back to gentle
  * auto-generated ripples when idle). Built with Three.js + custom GLSL,
  * a mouse-trail displacement shader, and a vignette / RGB-shift post pass.
@@ -171,7 +171,7 @@ export function WaveGridBackground({
     const gap = 0.01;
     const bounds = gridSize * (cubeWidth + gap);
 
-    // ── Sizes ────────────────────────────────────────────────────────────────
+    // ΓöÇΓöÇ Sizes ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     const getSize = () => ({
       width: container.clientWidth || 1,
       height: container.clientHeight || 1,
@@ -179,11 +179,11 @@ export function WaveGridBackground({
     });
     let size = getSize();
 
-    // ── Scene ────────────────────────────────────────────────────────────────
+    // ΓöÇΓöÇ Scene ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(colorBase).multiplyScalar(0.5);
 
-    // ── Camera (mouse-driven orbit) ────────────────────────────────────────
+    // ΓöÇΓöÇ Camera (mouse-driven orbit) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     const radius = 12;
     const alphaRange = Math.PI * 0.03;
     const betaRange = Math.PI * 0.05;
@@ -211,7 +211,7 @@ export function WaveGridBackground({
     };
     window.addEventListener("mousemove", onMouseMove);
 
-    // ── Lighting ───────────────────────────────────────────────────────────
+    // ΓöÇΓöÇ Lighting ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     const ambientLight = new THREE.AmbientLight("#ffffff", 0.5);
     scene.add(ambientLight);
 
@@ -233,7 +233,7 @@ export function WaveGridBackground({
     fillLight.position.set(10, 5, -3);
     scene.add(fillLight);
 
-    // ── Mouse trail (world-space ripple sources) ───────────────────────────
+    // ΓöÇΓöÇ Mouse trail (world-space ripple sources) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     const trailData = new Float32Array(MAX_TRAIL * 4);
     const trailTexture = new THREE.DataTexture(trailData, MAX_TRAIL, 1, THREE.RGBAFormat, THREE.FloatType);
     trailTexture.needsUpdate = true;
@@ -341,7 +341,7 @@ export function WaveGridBackground({
       }
     };
 
-    // ── Grid (instanced cubes with wave shader) ────────────────────────────
+    // ΓöÇΓöÇ Grid (instanced cubes with wave shader) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     const count = gridSize * gridSize;
     const geometry = new THREE.BoxGeometry(cubeWidth, cubeHeight, cubeWidth);
     const offsetAttribute = new THREE.InstancedBufferAttribute(new Float32Array(count * 2), 2);
@@ -391,7 +391,7 @@ export function WaveGridBackground({
     instancedMesh.instanceMatrix.needsUpdate = true;
     offsetAttribute.needsUpdate = true;
 
-    // ── Renderer + post-processing ─────────────────────────────────────────
+    // ΓöÇΓöÇ Renderer + post-processing ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.95;
@@ -409,7 +409,7 @@ export function WaveGridBackground({
     composer.setSize(size.width, size.height);
     composer.setPixelRatio(size.pixelRatio);
 
-    // ── Resize ──────────────────────────────────────────────────────────────
+    // ΓöÇΓöÇ Resize ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     const applySize = () => {
       size = getSize();
       camera.aspect = size.width / size.height;
@@ -424,7 +424,7 @@ export function WaveGridBackground({
     resizeObserver.observe(container);
     window.addEventListener("resize", applySize);
 
-    // ── Animation loop ─────────────────────────────────────────────────────
+    // ΓöÇΓöÇ Animation loop ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     const clock = new THREE.Clock();
     renderer.setAnimationLoop(() => {
       const delta = clock.getDelta();
@@ -448,7 +448,7 @@ export function WaveGridBackground({
       composer.render();
     });
 
-    // ── Cleanup ──────────────────────────────────────────────────────────────
+    // ΓöÇΓöÇ Cleanup ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     return () => {
       renderer.setAnimationLoop(null);
       window.removeEventListener("mousemove", onMouseMove);

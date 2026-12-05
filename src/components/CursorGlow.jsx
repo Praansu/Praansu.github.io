@@ -1,8 +1,8 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 
 /**
- * CursorGlow — soft ambient light that follows the pointer with spring lag.
+ * CursorGlow ΓÇö soft ambient light that follows the pointer with spring lag.
  * Pure decoration; hidden on touch devices via CSS.
  */
 export default function CursorGlow() {

@@ -1,4 +1,4 @@
-'use client';;
+﻿'use client';;
 import { motion, AnimatePresence } from 'framer-motion';
 
 const svgOrder = ['svg1', 'svg2', 'svg3', 'svg4', 'svg3', 'svg2', 'svg1'];

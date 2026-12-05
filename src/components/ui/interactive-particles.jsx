@@ -1,4 +1,4 @@
-"use client";;
+﻿"use client";;
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
  * simplex noise (originally pulled in with glslify) is inlined here.
  */
 
-// Ashima / Stefan Gustavson 2D simplex noise — inlined to replace glslify's
+// Ashima / Stefan Gustavson 2D simplex noise ΓÇö inlined to replace glslify's
 // `glsl-noise/simplex/2d` require from the original shader.
 const SIMPLEX_2D = /* glsl */ `
 vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
@@ -257,7 +257,7 @@ export function InteractiveParticles({
     });
     let view = getSize();
 
-    // ── three basics ─────────────────────────────────────────────────────────
+    // ΓöÇΓöÇ three basics ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(50, view.width / view.height, 1, 10000);
     camera.position.z = 300;
@@ -273,7 +273,7 @@ export function InteractiveParticles({
     const container3D = new THREE.Object3D();
     scene.add(container3D);
 
-    // ── interaction ─────────────────────────────────────────────────────────
+    // ΓöÇΓöÇ interaction ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     const raycaster = new THREE.Raycaster();
     const mouseNDC = new THREE.Vector2();
     let rect = canvas.getBoundingClientRect();
@@ -296,7 +296,7 @@ export function InteractiveParticles({
     };
     canvas.addEventListener("pointermove", onPointerMove);
 
-    // ── build particles from the image ───────────────────────────────────────
+    // ΓöÇΓöÇ build particles from the image ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     const loader = new THREE.TextureLoader();
     loader.setCrossOrigin("anonymous");
     loader.load(effectiveSrc, (texture) => {
@@ -387,7 +387,7 @@ export function InteractiveParticles({
       object3D = new THREE.Mesh(geometry, material);
       container3D.add(object3D);
 
-      // Invisible hit plane for cursor → uv raycasting.
+      // Invisible hit plane for cursor ΓåÆ uv raycasting.
       const hitGeo = new THREE.PlaneGeometry(imgWidth, imgHeight, 1, 1);
       const hitMat = new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, depthTest: false });
       hitMat.visible = false;
@@ -412,7 +412,7 @@ export function InteractiveParticles({
       hitArea.scale.set(scale, scale, 1);
     };
 
-    // ── resize ────────────────────────────────────────────────────────────────
+    // ΓöÇΓöÇ resize ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     const applySize = () => {
       view = getSize();
       camera.aspect = view.width / view.height;
@@ -426,7 +426,7 @@ export function InteractiveParticles({
     resizeObserver.observe(container);
     window.addEventListener("resize", applySize);
 
-    // ── loop ──────────────────────────────────────────────────────────────────
+    // ΓöÇΓöÇ loop ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     renderer.setAnimationLoop(() => {
       const delta = clock.getDelta();
       if (touch) touch.update();
@@ -434,7 +434,7 @@ export function InteractiveParticles({
       renderer.render(scene, camera);
     });
 
-    // ── cleanup ─────────────────────────────────────────────────────────────
+    // ΓöÇΓöÇ cleanup ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     return () => {
       disposed = true;
       renderer.setAnimationLoop(null);
@@ -451,7 +451,7 @@ export function InteractiveParticles({
         (hitArea.material).dispose();
       }
       if (touch) touch.texture.dispose();
-      // Dispose GL resources but keep the context — the same canvas reuses its
+      // Dispose GL resources but keep the context ΓÇö the same canvas reuses its
       // single WebGL context when the effect re-runs (e.g. after an upload).
       renderer.dispose();
     };

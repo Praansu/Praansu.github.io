@@ -1,8 +1,8 @@
-import { useRef } from "react";
+﻿import { useRef } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 
 /**
- * TiltCard — 3D mouse-tilt wrapper.
+ * TiltCard ΓÇö 3D mouse-tilt wrapper.
  * Rotates the card in 3D following the cursor (rotateX/rotateY with springs)
  * and projects a radial "glare" highlight at the cursor position.
  * Content sits on its own translateZ layer for genuine depth.

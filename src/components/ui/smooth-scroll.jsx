@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+﻿import { useEffect } from 'react';
 import Lenis from 'lenis'
 
 export function SmoothScroll({
@@ -6,6 +6,7 @@ export function SmoothScroll({
 }) {
     useEffect(() => {
         const lenis = new Lenis()
+        document.documentElement.classList.add('lenis')
 
         function raf(time) {
             lenis.raf(time)

@@ -1,4 +1,4 @@
-"use client";;
+﻿"use client";;
 import React from "react";
 import { cn } from "@/lib/utils";
 
@@ -65,7 +65,7 @@ export function KineticTextLoader({
                   key={index}
                   className="inline-block relative tracking-[8px] transform origin-[100%_70%]"
                   style={{ animation: "ktl-letterStretch 1800ms cubic-bezier(0.25,0.23,0.73,0.75) infinite" }}>
-                  {char === 'i' ? 'ı' : char}
+                  {char === 'i' ? '─▒' : char}
                 </span>
               );
             }

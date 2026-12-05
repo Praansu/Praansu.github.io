@@ -1,8 +1,8 @@
-"use client";;
+﻿"use client";;
 import React, { useId } from "react";
 import { cn } from "@/lib/utils";
 
-// ─── Component ──────────────────────────────────────────────────────────────
+// ΓöÇΓöÇΓöÇ Component ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 
 export function MorphText({
   words = ["CREATE", "DESIGN", "DEVELOP"],
@@ -30,7 +30,7 @@ export function MorphText({
   return (
     <div
       className={cn("morph-text-root relative flex flex-col items-center", className)}>
-      {/* ── Threshold SVG filter (hidden) ─────────────────────────── */}
+      {/* ΓöÇΓöÇ Threshold SVG filter (hidden) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */}
       <svg
         aria-hidden="true"
         focusable="false"
@@ -47,7 +47,7 @@ export function MorphText({
         </defs>
       </svg>
 
-      {/* ── Morphing word container ────────────────────────────────── */}
+      {/* ΓöÇΓöÇ Morphing word container ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */}
       <div
         className={cn("morph-text-container relative select-none", textClassName)}
         style={{
@@ -82,7 +82,7 @@ export function MorphText({
         </div>
       </div>
 
-      {/* ── Optional subtext ──────────────────────────────────────── */}
+      {/* ΓöÇΓöÇ Optional subtext ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */}
       {subtext && (
         <p
           className={cn(
@@ -99,7 +99,7 @@ export function MorphText({
         </p>
       )}
 
-      {/* ── Scoped keyframes ──────────────────────────────────────── */}
+      {/* ΓöÇΓöÇ Scoped keyframes ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap');
 

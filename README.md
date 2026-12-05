@@ -1,6 +1,6 @@
-# praansu-portfolio
+﻿# praansu-portfolio
 
-Personal portfolio site for Praansu Karmacharya — Kathmandu-based AI Engineer building reliable small agents, computer vision systems, and geospatial hydrology.
+Personal portfolio site for Praansu Karmacharya ΓÇö Kathmandu-based AI Engineer building reliable small agents, computer vision systems, and geospatial hydrology.
 
 ## What this is
 
@@ -32,14 +32,14 @@ npm run preview
 
 ## What's inside
 
-- `src/App.jsx` — all sections (hero, work, approach, experience, skills, contact)
-- `src/components/ui/` — reusable bits (buttons, cards, dialogs, masks, marquee, ticker)
-- `src/directions/swiss-mono.css` — the visual direction (off-white + near-black + amber accent)
-- `index.html` — meta tags, structured data, canonical URL
+- `src/App.jsx` ΓÇö all sections (hero, work, approach, experience, skills, contact)
+- `src/components/ui/` ΓÇö reusable bits (buttons, cards, dialogs, masks, marquee, ticker)
+- `src/directions/swiss-mono.css` ΓÇö the visual direction (off-white + near-black + amber accent)
+- `index.html` ΓÇö meta tags, structured data, canonical URL
 
 ## Contact
 
-hello@praansu.dev — I reply within a day. Kathmandu hours, remote-friendly.
+hello@praansu.dev ΓÇö I reply within a day. Kathmandu hours, remote-friendly.
 
 ## License
 
