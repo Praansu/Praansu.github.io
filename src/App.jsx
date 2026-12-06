@@ -3,12 +3,14 @@ import { motion, useScroll, useSpring } from "motion/react"
 import Lenis from "lenis"
 import { Toaster, toast } from "sonner"
 import { Drawer } from "vaul"
-import { ArrowUpRight, Mail, MapPin, ExternalLink, Globe } from "lucide-react"
+import { ArrowUpRight, Mail, MapPin, ExternalLink, Globe, Moon, Sun } from "lucide-react"
+
+gsap: any = null
 
 // --- helpers ---
 function cn(...c) { return c.filter(Boolean).join(" ") }
 
-// --- DATA: All real from GitHub ---
+// --- DATA: Verified from GitHub API ---
 const PROJECTS = [
   {
     n: "01",
@@ -143,12 +145,10 @@ const NOW_DATA = [
   },
 ]
 
-// --- Custom cursor dot ---
 const CursorDot = () => (
   <motion.div className="fixed pointer-events-none z-[9999] w-2 h-2 rounded-full bg-[#c9a227] mix-blend-difference" style={{ x: -50, y: -50 }} />
 )
 
-// --- Theme Toggle ---
 function ThemeToggle({ isDark, onToggle }) {
   return (
     <button onClick={onToggle} className="p-2 rounded-full border border-[#c9a227]/30 hover:border-[#c9a227]/60 transition-all" aria-label="Toggle theme">
