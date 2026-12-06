@@ -11,7 +11,7 @@ export const EXPERIENCE = [
     role: "AI Engineer — Applied Research",
     org: "Independent / Small Agent Reliability",
     time: "2024 — Present",
-    loc: "Kathmandu • Remote",
+    loc: "Kathmandu · Remote",
     desc: "Building eval harnesses and agentic systems for small-model reliability. Front-load evaluation, ship second. 64-agent behavioral audit framework.",
   },
   {

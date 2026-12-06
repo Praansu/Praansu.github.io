@@ -35,20 +35,6 @@ export const NOW_DATA = [
     updated: "Updated today",
     desc: "Custom agent loop with autonomous tool selection between local RAG and web search. Streaming responses with tool-calling.",
   },
-  {
-    title: "nnU-Net road crack v2",
-    status: "Field testing",
-    progress: "75%",
-    updated: "Updated 3 days ago",
-    desc: "One-click nnU-Net v2 package for municipal survey. Tile-aware training & topology-preserving loss.",
-  },
-  {
-    title: "Hanumante hydrology model",
-    status: "Calibration",
-    progress: "85%",
-    updated: "Updated last week",
-    desc: "HEC-HMS rainfall-runoff modeling for Kathmandu Valley. Design-storm simulation & flood-frequency analysis underway.",
-  },
 ] as const;
 
 export type NowItem = typeof NOW_DATA[number];

@@ -13,7 +13,6 @@ export const SKILLS_CATEGORIES = [
       "XGBoost",
       "RAG Systems",
       "LangGraph",
-      "Agentic Harnesses",
       "Behavioral Testing",
     ],
   },
@@ -36,7 +35,6 @@ export const SKILLS_CATEGORIES = [
       "GIS / QGIS",
       "Rainfall-Runoff Modeling",
       "Flood Frequency Analysis",
-      "Flood Frequency Analysis",
     ],
   },
   {
@@ -47,7 +45,6 @@ export const SKILLS_CATEGORIES = [
       "IoT / ESP32",
       "Realtime CV",
       "OpenCV",
-      "FastAPI",
     ],
   },
   {

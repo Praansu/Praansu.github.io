@@ -11,7 +11,7 @@ export interface Project {
   kpi: string;
 }
 
-// All projects from GitHub - organized by impact/complexity
+// All non-archived projects from GitHub - filtered to actual projects (excluding profile README & portfolio repo)
 export const PROJECTS = [
   {
     n: "01",
@@ -23,7 +23,7 @@ export const PROJECTS = [
     meta: ["Agent", "RAG", "Tool-calling", "Streaming"],
     github: "https://github.com/Praansu/ai-research-agent",
     accent: "Violet",
-    kpi: "Autonomous tool selection • Streaming responses",
+    kpi: "Autonomous tool selection · Streaming responses",
   },
   {
     n: "02",
@@ -35,7 +35,7 @@ export const PROJECTS = [
     meta: ["Research", "Eval Framework", "Open-source"],
     github: "https://github.com/Praansu/small-agent-reliability",
     accent: "Rose",
-    kpi: "64-agent audit • Reproducible eval",
+    kpi: "64-agent audit · Reproducible eval",
   },
   {
     n: "03",
@@ -47,7 +47,7 @@ export const PROJECTS = [
     meta: ["CV", "Field-tested", "High mIoU"],
     github: "https://github.com/Praansu/nnunet-road-cracks",
     accent: "Slate",
-    kpi: "Per-crack instance metrics • Topology-preserving",
+    kpi: "Per-crack instance metrics · Topology-preserving",
   },
   {
     n: "04",
@@ -59,7 +59,7 @@ export const PROJECTS = [
     meta: ["Time-Series", "Forecasting", "Feature Engineering"],
     github: "https://github.com/Praansu/demand-predictor-ml",
     accent: "Amber",
-    kpi: "Multi-model comparison • Feature engineering",
+    kpi: "Multi-model comparison · Feature engineering",
   },
   {
     n: "05",
@@ -71,7 +71,7 @@ export const PROJECTS = [
     meta: ["CV", "Field-tested", "High mIoU"],
     github: "https://github.com/Praansu/nnunet-road-cracks",
     accent: "Slate",
-    kpi: "Per-crack instance metrics • Topology-preserving",
+    kpi: "Per-crack instance metrics · Topology-preserving",
   },
   {
     n: "06",
@@ -83,7 +83,7 @@ export const PROJECTS = [
     meta: ["Robotics Lab", "Edge AI", "Realtime"],
     github: "https://github.com/Praansu/ParkX",
     accent: "Slate",
-    kpi: "<120ms per-frame • 4 lots live",
+    kpi: "<120ms per-frame · 4 lots live",
   },
   {
     n: "07",
@@ -95,7 +95,7 @@ export const PROJECTS = [
     meta: ["Image Classification", "Quantized", "On-device"],
     github: "https://github.com/Praansu/vehicle-image-classifier",
     accent: "Slate",
-    kpi: "93.4% top-1 • <30ms",
+    kpi: "93.4% top-1 · <30ms",
   },
   {
     n: "08",
@@ -107,7 +107,7 @@ export const PROJECTS = [
     meta: ["Product", "Mobile", "Launched"],
     github: "https://github.com/Praansu/Yatayat",
     accent: "Rose",
-    kpi: "Expo • Supabase • E-ticket",
+    kpi: "Expo · Supabase · E-ticket",
   },
   {
     n: "09",
@@ -119,10 +119,10 @@ export const PROJECTS = [
     meta: ["RAG", "Streaming", "Document QA"],
     github: "https://github.com/Praansu/pdf-chat-rag",
     accent: "Violet",
-    kpi: "RAG + Streaming • Document QA",
+    kpi: "RAG + Streaming · Document QA",
   },
   {
-    n: "11",
+    n: "10",
     title: "Health Guard ML",
     cat: "Healthcare · Explainable AI",
     year: "2024",
@@ -143,7 +143,7 @@ export const PROJECTS = [
     meta: ["E-commerce", "Full-stack", "Next.js"],
     github: "https://github.com/Praansu/eco-verda",
     accent: "Emerald",
-    kpi: "Next.js • Prisma • Stripe",
+    kpi: "Next.js · Prisma · Stripe",
   },
   {
     n: "12",
@@ -155,7 +155,7 @@ export const PROJECTS = [
     meta: ["Research", "Eval Framework", "Open-source"],
     github: "https://github.com/Praansu/small-agent-reliability",
     accent: "Rose",
-    kpi: "64-agent audit • Reproducible eval",
+    kpi: "64-agent audit · Reproducible eval",
   },
 ] as const;
 
