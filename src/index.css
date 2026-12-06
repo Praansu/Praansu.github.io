@@ -2,7 +2,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Clean, minimal design tokens */
+/* Clean Minimal Design */
 :root {
   --bg: #ffffff;
   --surface: #fafafa;
@@ -10,8 +10,8 @@
   --muted: #666666;
   --accent: #c9a227;
   --accent-dim: #8f7a24;
-  --border: rgba(0,0,0,0.10);
-  --border-soft: rgba(0,0,0,0.05);
+  --border: rgba(0,0,0,0.08);
+  --border-soft: rgba(0,0,0,0.04);
   --radius: 0;
   --font: "Inter", system-ui, -apple-system, sans-serif;
   --font-display: "Instrument Serif", Georgia, serif;
@@ -24,8 +24,7 @@ html.light {
   --ink: #111111;
   --muted: #666666;
   --accent: #c9a227;
-  --border: rgba(0,0,0,0.10);
-  --surface: #ffffff;
+  --border: rgba(0,0,0,0.08);
 }
 
 html.dark {
@@ -35,7 +34,6 @@ html.dark {
   --muted: #999999;
   --accent: #c9a227;
   --border: rgba(255,255,255,0.08);
-  --surface: #141414;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -53,7 +51,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -72,12 +70,9 @@ body {
 .section {
   position: relative;
   padding: clamp(80px, 14vh, 160px) clamp(24px, 6vw, 56px);
-  max-width: 900px;
+  max-width: 800px;
   margin: 0 auto;
-  border-bottom: 1px solid var(--border-soft);
 }
-.section:last-child { border-bottom: none; }
-
 .section:nth-of-type(even) { background: var(--surface); }
 .section:nth-of-type(odd) { background: var(--bg); }
 
@@ -110,7 +105,6 @@ body {
   line-height: 1.6;
 }
 
-/* Labels */
 .mono-label {
   font-family: var(--mono);
   font-size: 10px;
@@ -120,12 +114,19 @@ body {
   color: var(--muted);
 }
 
-/* Hairline card */
 .hairline-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 0;
-  padding: 32px;
+  padding: 40px;
+}
+
+.accent-rule {
+  width: 48px;
+  height: 2px;
+  background: var(--accent);
+  border: none;
+  margin: 0;
 }
 
 /* Line-mask reveal */

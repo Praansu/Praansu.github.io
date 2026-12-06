@@ -1,24 +1,21 @@
 ﻿import { useEffect, useRef, useState } from "react"
 import { motion, useScroll, useSpring } from "motion/react"
 import Lenis from "lenis"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Toaster, toast } from "sonner"
 import { Drawer } from "vaul"
-import { ArrowUpRight, Mail, MapPin, ExternalLink, Globe, Moon, Sun } from "lucide-react"
+import { ArrowUpRight, Mail, MapPin, ExternalLink, Globe } from "lucide-react"
 
-gsap.registerPlugin(ScrollTrigger)
-
+// --- helpers ---
 function cn(...c) { return c.filter(Boolean).join(" ") }
 
-// --- DATA: Verified from GitHub API ---
+// --- DATA: All real from GitHub ---
 const PROJECTS = [
   {
     n: "01",
     title: "Small Agent Reliability",
     cat: "Research / Evaluation Framework",
     year: "2025 — Present",
-    desc: "Testing if 3B-9B models can work as agents. Testing behavioral testing, capability assessment & production monitoring harness.",
+    desc: "First-principles evaluation framework for small-agent reliability (<10B). Behavioral testing, capability assessment & production monitoring harness.",
     stack: ["Python", "LLM Eval", "Agentic Harness", "Behavioral Testing"],
     kpi: "Reproducible eval • 64-agent audit",
     github: "https://github.com/Praansu/small-agent-reliability",
@@ -118,6 +115,7 @@ const PROJECTS = [
 const EXPERIENCE = [
   { role: "Student", org: "BSc Computing with AI — Islington College", time: "2025 — 2028", loc: "Kathmandu", desc: "CS student at Islington College. Building ML models & AI products — PyTorch, RAG, agent tool-calling." },
   { role: "Independent Builder", org: "Self", time: "2024 — Present", loc: "Kathmandu", desc: "Building ML models, small-agent research, portfolios." },
+  { role: "Intern", org: "Aviyaan Tech", time: "Mar 2026 — Present", loc: "Kathmandu • Remote", desc: "Building eval harnesses and agentic systems." },
 ]
 
 const SKILLS = [
@@ -145,10 +143,12 @@ const NOW_DATA = [
   },
 ]
 
+// --- Custom cursor dot ---
 const CursorDot = () => (
   <motion.div className="fixed pointer-events-none z-[9999] w-2 h-2 rounded-full bg-[#c9a227] mix-blend-difference" style={{ x: -50, y: -50 }} />
 )
 
+// --- Theme Toggle ---
 function ThemeToggle({ isDark, onToggle }) {
   return (
     <button onClick={onToggle} className="p-2 rounded-full border border-[#c9a227]/30 hover:border-[#c9a227]/60 transition-all" aria-label="Toggle theme">
@@ -164,7 +164,6 @@ export default function App() {
   const [reduced, setReduced] = useState(false)
   const [time, setTime] = useState("")
   const [isDark, setIsDark] = useState(true)
-  const revealRoot = useRef(null)
 
   useEffect(() => {
     const lenis = new Lenis({ lerp: 0.08, duration: 1.2 })
@@ -205,14 +204,6 @@ export default function App() {
     return () => clearInterval(t)
   }, [])
 
-  useEffect(() => {
-    if (reduced) return
-    const ctx = gsap.context(() => {
-      gsap.from(".reveal-up", { y: 40, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".reveal-section", start: "top 85%", once: true } })
-    })
-    return () => ctx.revert()
-  }, [reduced])
-
   const [form, setForm] = useState({ name: "", email: "", message: "" })
   const [sending, setSending] = useState(false)
   const onSubmit = (e) => {
@@ -228,9 +219,6 @@ export default function App() {
 
       <div className="overflow-x-hidden max-w-full">
         <style>{`
-          .mask.is-in .mask__inner{ transform: translateY(0) !important; }
-          .mask__inner{ transition: transform 750ms cubic-bezier(0.16,1,0.3,1); }
-          @media (prefers-reduced-motion: reduce){ .mask__inner{ transform:none !important; transition:none !important; } }
           *:focus-visible{ outline: 2px solid #c9a227; outline-offset: 3px; border-radius: 4px; }
           button:active, a:active{ transform: scale(0.97); }
         `}</style>
@@ -272,7 +260,7 @@ export default function App() {
           </nav>
         </header>
 
-        <main id="main" className="reveal-section">
+        <main id="main">
           {/* HERO */}
           <section aria-label="Intro" className="mx-auto pt-24 sm:pt-36 lg:pt-48 pb-20 max-w-[900px] px-6 sm:px-10">
             <div className="flex flex-col items-start gap-5 max-w-[52ch]">
@@ -481,7 +469,7 @@ export default function App() {
                   <span className="flex items-center gap-2 text-[#999999]"><MapPin className="h-4 w-4" aria-hidden /> Kathmandu, Nepal — available for onsite field work</span>
                 </div>
                 <div className="mt-6 flex gap-2">
-                  <span className="inline-flex items-center gap-1.5 border border-[#c9a227]/10 bg-[#0a0a0a]/50 px-3 py-1.5 font-mono text-[11px] tracking-[0.12em] uppercase"><span className="h-2 w-2 rounded-full bg-[#c9a227]" aria-hidden /> Reply &lt; 24h</span>
+                  <span className="inline-flex items-center gap-1.5 border border-[#c9a227]/10 bg-[#0a0a0a]/50 px-3 py-1.5 font-mono text-[11px] tracking-[0.12em] uppercase"><span className="h-2 w-2 rounded-full bg-[#c9a227]" aria-hidden /> Reply &lt; 24H</span>
                   <span className="inline-flex items-center gap-1.5 border border-[#c9a227]/10 bg-[#0a0a0a] px-3 py-1.5 font-mono text-[11px] tracking-[0.12em] uppercase">EN • नेपाल</span>
                 </div>
               </div>
