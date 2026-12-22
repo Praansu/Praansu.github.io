@@ -89,6 +89,14 @@ const WORK = [
     year: "2025",
     url: "https://github.com/Praansu/demand-predictor-ml",
   },
+  {
+    n: "09",
+    title: "Eco-Verda",
+    desc: "A full stack eco commerce app built to learn Next.js properly. Auth, cart, orders and Stripe payments, with URL synced search and sorts.",
+    stack: ["Next.js", "TypeScript", "Prisma", "Stripe"],
+    year: "2025",
+    url: "https://github.com/Praansu/eco-verda",
+  },
 ]
 
 const BACKGROUND = [
@@ -220,7 +228,7 @@ export default function App() {
         <section id="work" aria-label="Selected work" className="border-t border-[rgba(236,231,221,0.13)] py-16 sm:py-20">
           <motion.div className="flex flex-wrap items-end justify-between gap-4" {...fadeUp}>
             <h2 className="text-[34px] font-semibold leading-none tracking-[-0.02em] sm:text-[44px]">Selected work</h2>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6f6a5f]">7 more projects · all public on GitHub</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6f6a5f]">8 more projects · all public on GitHub</p>
           </motion.div>
 
           <ol className="mt-10 border-t border-[rgba(236,231,221,0.13)]">
