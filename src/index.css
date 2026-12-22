@@ -1,19 +1,18 @@
 @import "tailwindcss";
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/geist";
 @import "@fontsource/space-mono/400.css";
 @import "@fontsource/space-mono/700.css";
 
 @theme {
-  --color-paper: #f5f2ec;
-  --color-ink: #16150f;
-  --color-ink-soft: #3d3a31;
-  --color-muted: #7a7568;
-  --color-line: #ddd6c7;
-  --color-accent: #9a3412;
-  --font-serif-display: "Instrument Serif", Georgia, serif;
-  --font-mono-label: "Space Mono", ui-monospace, monospace;
-  --font-sans-body: ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-coal: #0b0b0a;
+  --color-panel: #121110;
+  --color-bone: #ece7dd;
+  --color-faint: #a39d90;
+  --color-dim: #6f6a5f;
+  --color-tan: #c8a24a;
+  --color-line: rgba(236, 231, 221, 0.13);
+  --font-sans: "Geist Variable", ui-sans-system, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
 }
 
 html {
@@ -21,17 +20,38 @@ html {
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-family: var(--font-sans-body);
+  background: var(--color-coal);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 ::selection {
-  background: rgba(154, 52, 18, 0.18);
+  background: rgba(200, 162, 74, 0.35);
+  color: #0b0b0a;
 }
 
-html.lenis, html.lenis body {
+/* Line-mask reveals: IntersectionObserver adds .in on the untransformed
+   .mask wrapper; the inner span transitions up. Never whileInView on the span. */
+.mask {
+  display: block;
+  overflow: hidden;
+}
+.mask > span {
+  display: block;
+  transform: translateY(112%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+  will-change: transform;
+}
+.mask.in > span {
+  transform: translateY(0);
+}
+
+/* Lenis required CSS */
+html.lenis,
+html.lenis body {
   height: auto;
 }
 .lenis.lenis-smooth {
@@ -41,14 +61,26 @@ html.lenis, html.lenis body {
   overflow: hidden;
 }
 
-.project-row {
-  transition: background-color 0.25s ease;
+.work-row {
+  transition: background-color 0.3s ease;
 }
-.project-row:hover {
-  background-color: rgba(22, 21, 15, 0.035);
+.work-row:hover {
+  background-color: rgba(236, 231, 221, 0.035);
 }
-.project-row:active {
-  transform: scale(0.998);
+.work-row .row-title {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-row:hover .row-title {
+  transform: translateX(6px);
+}
+.work-row .row-arrow {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease, opacity 0.3s ease;
+  opacity: 0.35;
+}
+.work-row:hover .row-arrow {
+  transform: translate(2px, -2px);
+  opacity: 1;
+  color: var(--color-tan);
 }
 
 a, button {
@@ -58,9 +90,14 @@ a:active, button:active {
   transform: scale(0.97);
 }
 *:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-tan);
   outline-offset: 3px;
-  border-radius: 2px;
+}
+
+.ghost-num {
+  -webkit-text-stroke: 1px rgba(200, 162, 74, 0.22);
+  color: transparent;
+  user-select: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -68,5 +105,8 @@ a:active, button:active {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .mask > span {
+    transform: none;
   }
 }
