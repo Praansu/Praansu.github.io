@@ -21,6 +21,8 @@ a time. No fake metrics, no AI gloss.
    (size vs reliability r=-0.18, Qwen2.5-Coder 85% composite, Gemma2-9B 15%),
    2-3 publication figures embedded in README, link paper PDF build in CI.
    Then: rerun a small reproducible subset documented end to end.
+   (Dec 22: RESULTS.md + 3 figures pushed, a862d7c. Paper CI build and
+   documented subset rerun still pending.)
 2. **eco-verda (full-stack web commerce)**
    Next.js 16 + TS + Prisma/Mongo + NextAuth + Stripe + cart/orders pages
    exist. README honestly says: checkout button only, webhooks WIP, seller
@@ -45,9 +47,13 @@ a time. No fake metrics, no AI gloss.
    Lower priority; fine as supporting ML work.
 
 ## Day-by-day steps
-- Day 1 (Dec 22): Eco-Verda added to portfolio (done, pending deploy).
+- Day 1 (Dec 22): Eco-Verda added to portfolio (done, live Dec 22).
   Plan written (this file).
-- Day 2: SAR RESULTS.md + figures in README (from data/processed).
+- Day 2 (Dec 22): SAR RESULTS.md + figures in README (done, pushed
+  as a862d7c to Praansu/small-agent-reliability: capability table with
+  Wilson CIs, composite table with Wilson + bootstrap CIs, Fisher/BH
+  results, correlation CIs, 3 figures embedded). Live portfolio bundle
+  verified serving Eco-Verda row.
 - Day 3: Eco-Verda finish Stripe webhooks + order persistence; deploy demo.
 - Day 4: nnU-Net gallery + ParkX diagram/screenshots.
 - Day 5: Demo GIFs for ai-research-agent and pdf-chat-rag.
