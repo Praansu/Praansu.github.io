@@ -54,7 +54,26 @@ a time. No fake metrics, no AI gloss.
   Wilson CIs, composite table with Wilson + bootstrap CIs, Fisher/BH
   results, correlation CIs, 3 figures embedded). Live portfolio bundle
   verified serving Eco-Verda row.
-- Day 3: Eco-Verda finish Stripe webhooks + order persistence; deploy demo.
+- Day 3 (Dec 23): Eco-Verda code DONE and pushed (92e5ad5 to
+  Praansu/eco-verda). Was broken: checkout POSTed to nonexistent
+  /api/orders, Stripe lib unused, next.config static export broke auth.
+  Now: POST /api/orders (auth, server-side total, stock check, order +
+  items in transaction, cart cleared), Stripe Checkout session in NPR
+  when STRIPE_SECRET_KEY set else demo mode returning order id, webhook
+  /api/webhooks/stripe (signature verified, checkout.session.completed
+  marks paid + decrements stock idempotently, expired cancels pending),
+  Order gained stripeCheckoutSessionId/paymentIntentId, checkout and
+  order pages show cancelled/paid banners, README rewritten honest
+  (SQLite not MongoDB, DB cart, no Radix/Docker claims, seed step),
+  8 missing seed images pointed at eco.jpg placeholder + UI fallback.
+  Verified locally end to end: register, login, add to cart, demo
+  checkout lands on pending order; signed webhook test flips order to
+  paid, stock 100 to 99, resend changes nothing; products page has zero
+  image 404s; npm run build passes. STILL PENDING: live demo deploy
+  needs user `vercel login` once (stored token invalid) + free Neon
+  Postgres + schema provider sqlite to postgresql + Vercel env vars +
+  webhook endpoint registration. Set repo homepage to demo URL only
+  after it is live.
 - Day 4: nnU-Net gallery + ParkX diagram/screenshots.
 - Day 5: Demo GIFs for ai-research-agent and pdf-chat-rag.
 - Day 6: vehicle classifier confusion matrix + demo shot; health/demand
