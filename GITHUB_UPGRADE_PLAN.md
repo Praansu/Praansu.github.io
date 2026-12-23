@@ -69,11 +69,15 @@ a time. No fake metrics, no AI gloss.
   Verified locally end to end: register, login, add to cart, demo
   checkout lands on pending order; signed webhook test flips order to
   paid, stock 100 to 99, resend changes nothing; products page has zero
-  image 404s; npm run build passes. STILL PENDING: live demo deploy
-  needs user `vercel login` once (stored token invalid) + free Neon
-  Postgres + schema provider sqlite to postgresql + Vercel env vars +
-  webhook endpoint registration. Set repo homepage to demo URL only
-  after it is live.
+  image 404s; npm run build passes. LIVE DEMO DONE (Dec 23):
+  Neon eco-verda-db provisioned via Vercel integration, schema
+  provider switched to postgresql (e9c6f98), db push + seed done
+  (15 products), NEXTAUTH_SECRET/NEXTAUTH_URL set on project,
+  deployed to production at https://eco-verda.vercel.app
+  (dpl_FbN8FNeWmyxB8FAZS7q1u6PQBfVt), verified public with
+  products rendering. Repo homepage set to the live URL. Demo
+  login admin@ecoverda.com / admin123. Stripe runs in demo mode
+  until real test keys are added (no keys set).
 - Day 4: nnU-Net gallery + ParkX diagram/screenshots.
 - Day 5: Demo GIFs for ai-research-agent and pdf-chat-rag.
 - Day 6: vehicle classifier confusion matrix + demo shot; health/demand
