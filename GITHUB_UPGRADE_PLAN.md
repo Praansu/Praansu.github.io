@@ -78,7 +78,16 @@ a time. No fake metrics, no AI gloss.
   products rendering. Repo homepage set to the live URL. Demo
   login admin@ecoverda.com / admin123. Stripe runs in demo mode
   until real test keys are added (no keys set).
-- Day 4: nnU-Net gallery + ParkX diagram/screenshots.
+- Day 4 (Dec 24): nnU-Net + ParkX done. nnunet-road-cracks has no sample
+  data or weights, so instead of fake gallery images it got
+  make_gallery.py (builds photo | ground truth | prediction | overlay
+  sheets from a finished run, draws overlays itself if needed), tested
+  locally on synthetic fixtures that were deleted after, plus a README
+  section saying plainly that no dataset ships with the repo (fced787).
+  ParkX README now has a Mermaid architecture diagram replacing the ASCII
+  one, and docs/dashboard.png: a real screenshot from running the backend
+  locally (all bays free, Blynk offline banner visible, captioned as such)
+  (b7758b2). ParkX tests still pass (20 passed).
 - Day 5: Demo GIFs for ai-research-agent and pdf-chat-rag.
 - Day 6: vehicle classifier confusion matrix + demo shot; health/demand
   README results tables.
