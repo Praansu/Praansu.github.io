@@ -90,3 +90,85 @@ a time. No fake metrics, no AI gloss.
 - Portfolio copy must match repo state after each upgrade (update rows
   when features land).
 - No em-dashes in portfolio copy.
+
+## Long-term roadmap (written Dec 24, 2026)
+
+Goal: by end of February 2027 the profile reads as one consistent story:
+a CS student who ships real ML systems, full-stack web apps, and hardware
+projects, with live demos and honest results behind every claim.
+
+### Daily commit protocol (applies to every phase)
+- 1 to 2 genuine commits per day, from real work done that day. No
+  commit bombing, no backdated tricks, no splitting one change into ten
+  fake commits.
+- Mix the types across a week: a bug fix, a test, a README correction, a
+  small feature, a figure or results table, a cleanup refactor. Variety
+  is what makes a graph look human.
+- Commit messages say what actually changed and why, in plain lowercase
+  style, e.g. "point 8 seed products at eco.jpg, their photos were missing
+  and the grid 404d". No templated perfect messages, no emoji, no
+  generated summaries pasted in.
+- Nothing gets pushed unverified: build or tests must pass first, same
+  as a human would check before pushing.
+- If a day has no real work, skip the day. A gap is normal; a fake commit
+  is worse than a gap.
+- Sundays: quick review. Does portfolio copy still match repo state?
+  Update rows if a feature landed that week.
+
+### Phase 1: polish what exists (Dec 24 to Jan 4)
+Turn every repo into something a reviewer trusts in 60 seconds.
+- Day 4: nnU-Net before/after gallery in README; ParkX architecture
+  diagram + dashboard screenshot.
+- Day 5: 20-second demo GIFs for ai-research-agent and pdf-chat-rag.
+- Day 6: vehicle-image-classifier confusion matrix figure + prediction
+  screenshot; gitignore large model artifacts going forward.
+- Day 7: health-guard-ml and demand-predictor-ml results tables + one
+  key figure each at the top of the README.
+- Day 8: small-agent-reliability paper PDF built in CI, plus a documented
+  reproducible subset rerun (commands, expected output, time taken).
+- Day 9: Eco-Verda README screenshots of storefront, cart, order page.
+- Day 10: profile README refresh so it links the live Eco-Verda demo and
+  the SAR results; contribution graph check.
+
+### Phase 2: one real feature sprint per major repo (Jan 5 to Jan 25)
+- eco-verda: replace placeholder product photos with real ones (8
+  products still use eco.jpg), finish the seller dashboard (add/edit
+  products, order list), product reviews if time allows. Stripe stays in
+  demo mode until real test keys exist; copy must keep saying demo.
+- ParkX: simulator mode so the dashboard runs without an ESP32, seeded
+  demo data, deployed dashboard demo if it holds up.
+- nnunet-road-cracks: standalone inference script + CLI, expected metrics
+  table from a documented real run, sample predictions folder.
+- vehicle-image-classifier: honest eval notes (self-labelled 400 images,
+  split method), per-class results table, clean requirements.
+- ai-research-agent / pdf-chat-rag: one small robustness fix each based
+  on actually running them (error handling, empty-PDF edge case).
+
+### Phase 3: big showcase builds (Jan 26 to Feb 20)
+Build on top of existing strengths, pick two, finish them properly:
+1. RoadWatch: Kathmandu road-crack map. Run the nnU-Net model over
+   street-level tiles, plot detections on a Leaflet map with severity
+   list. This reuses the road-crack work and makes it visible.
+2. Small-agent eval toolkit: package the SAR harness as an installable
+   local CLI with a generated results table, so anyone can rerun the
+   benchmark subset. Turns a paper repo into a tool other people use.
+3. ParkX live demo: the simulator dashboard from Phase 2 deployed, with
+   photos of the real ESP32 setup in the README.
+Eco-Verda seller dashboard completion is the fallback if a build stalls.
+
+### Phase 4: profile and portfolio finale (Feb 21 to Feb 28)
+- Portfolio rows updated with live demo links, screenshots, and final
+  honest numbers from every repo.
+- Profile pins set to the strongest six (SAR, nnU-Net, ParkX, Eco-Verda,
+  pdf-chat-rag or RoadWatch, vehicle classifier).
+- Profile README rewritten once, calmly, from the final state. No claims
+  that a repo cannot back up.
+- Final check: every link works, every number traces to repo data, no
+  placeholder text anywhere.
+
+### What "done" looks like
+- Contribution graph: steady small commits most days, grown from real
+  work only.
+- Every pinned repo: working code, honest README with a demo or results,
+  tests or a documented run, no dead links.
+- Portfolio: matches the repos exactly, with live demos where they exist.
