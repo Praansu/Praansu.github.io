@@ -88,7 +88,17 @@ a time. No fake metrics, no AI gloss.
   one, and docs/dashboard.png: a real screenshot from running the backend
   locally (all bays free, Blynk offline banner visible, captioned as such)
   (b7758b2). ParkX tests still pass (20 passed).
-- Day 5: Demo GIFs for ai-research-agent and pdf-chat-rag.
+- Day 5 (Dec 25): Demo GIFs done for both. pdf-chat-rag 29a0f43 and
+  ai-research-agent 7fed9ff. Found while recording: Groq retired the
+  Llama 3 deployments both apps called (llama-3.3-70b-versatile and
+  llama-3.1-8b-instant now 404). Model names moved to the GROQ_MODEL env
+  var (default openai/gpt-oss-20b) in both repos, READMEs corrected, and
+  ai-research README's wrong `python main.py` run command fixed to
+  `python -m uvicorn backend.main:app --port 8000`. GIFs recorded live
+  locally against Groq with a generated one-page test PDF: pdf-chat
+  upload -> indexed -> cited answer; agent upload -> indexed ->
+  search_documents tool call -> summary. Groq key stored as the
+  GROQ_API_KEY user env var on this machine (never printed).
 - Day 6: vehicle classifier confusion matrix + demo shot; health/demand
   README results tables.
 - Ongoing: one small real commit per day minimum to rebuild the
