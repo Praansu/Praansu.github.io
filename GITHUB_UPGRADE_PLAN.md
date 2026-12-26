@@ -99,8 +99,18 @@ a time. No fake metrics, no AI gloss.
   upload -> indexed -> cited answer; agent upload -> indexed ->
   search_documents tool call -> summary. Groq key stored as the
   GROQ_API_KEY user env var on this machine (never printed).
-- Day 6: vehicle classifier confusion matrix + demo shot; health/demand
-  README results tables.
+- Day 6 (Dec 26): DONE. vehicle-image-classifier re-evaluated honestly:
+  released weights over the 399-image labelled set score 50.4% overall
+  (bus 55.6, car 47.0, motorcycle/bike 72.0, truck/van 27.0 recall),
+  not the ~90% from the original val split which is not in git. Added
+  scripts/evaluate.py, docs/confusion_matrix.png, docs/prediction.png
+  (live Swagger prediction), corrected README results (617a8ce).
+  health-guard-ml: tables already honest (single 0.87 vs CV 0.79); added
+  SHAP plot embed at README top (6114571). demand-predictor-ml: found
+  rolling-feature leakage (linear MAE 0.00 before fix), shifted rolling
+  features to past hours only, reran pipeline: linear MAE 15.80 R2 0.90,
+  RF 12.94/0.94, XGB 12.90/0.94; added prediction plot + data/models
+  .gitkeep (fresh clone quick-start bug) (ba0ee0a).
 - Ongoing: one small real commit per day minimum to rebuild the
   contribution graph honestly (no bursts).
 
