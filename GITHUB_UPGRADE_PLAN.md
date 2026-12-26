@@ -111,6 +111,16 @@ a time. No fake metrics, no AI gloss.
   features to past hours only, reran pipeline: linear MAE 15.80 R2 0.90,
   RF 12.94/0.94, XGB 12.90/0.94; added prediction plot + data/models
   .gitkeep (fresh clone quick-start bug) (ba0ee0a).
+- Day 9-10 (profile part done early, Dec 26): profile README refreshed
+  and pushed (Praansu/Praansu 2852a57): header SVG picture added,
+  vehicle classifier corrected to measured 50.4%, ParkX guardrail claim
+  removed (repo says none yet), SAR updated to 45 tasks / 9 models /
+  855 trials with headline numbers, Eco-Verda promoted to featured with
+  live demo link, LangChain removed from stack line, duplicate Research
+  section dropped. Repo descriptions fixed too: vehicle (no more 90%),
+  portfolio site (Vite + React, not Next.js), eco-verda, ParkX, SAR.
+  Verified live on github.com/Praansu. Still pending from Day 9-10:
+  Eco-Verda README screenshots.
 - Ongoing: one small real commit per day minimum to rebuild the
   contribution graph honestly (no bursts).
 
