@@ -101,12 +101,6 @@ const WORK = [
 
 const BACKGROUND = [
   {
-    role: "AI Developer Intern",
-    org: "Aviyaan Tech",
-    time: "2026 to present",
-    desc: "Ensemble methods for traffic-count estimation and road-damage segmentation.",
-  },
-  {
     role: "BSc Computing with AI",
     org: "Islington College, class of 2028",
     time: "2025 to 2028",
@@ -179,7 +173,7 @@ export default function App() {
               <Reveal delay={110}>Karmacharya<span className="text-[#c8a24a]">.</span></Reveal>
             </h1>
             <motion.p className="mt-6 max-w-[46ch] text-[17px] leading-7 text-[#a39d90]" {...fadeUp}>
-              Intern at Aviyaan Tech. I build ML models, RAG systems and agents, then ship them behind APIs people can use.
+              CS student at Islington College and independent builder. I build ML models, RAG systems and agents, then ship them behind APIs people can use.
             </motion.p>
             <motion.div className="mt-9 flex flex-wrap gap-3" {...fadeUp}>
               <a href="#work" className="inline-flex items-center gap-2 rounded-full bg-[#ece7dd] px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0b0b0a] transition-colors hover:bg-[#c8a24a]">
@@ -192,7 +186,7 @@ export default function App() {
           </div>
           <motion.dl className="col-span-12 mt-14 grid grid-cols-2 gap-x-6 gap-y-7 self-end lg:col-span-4 lg:mt-0 lg:grid-cols-1" {...fadeUp}>
             {[
-              ["Role", "AI Developer Intern, Aviyaan Tech"],
+              ["Role", "Independent ML/AI builder"],
               ["Studying", "BSc Computing with AI, Islington College"],
               ["Focus", "Small-model agents, RAG, computer vision"],
               ["Based", "Kathmandu, Nepal (UTC+5:45)"],
@@ -213,7 +207,7 @@ export default function App() {
             <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#c8a24a]">Research · Agent evaluation · 2025 to present</p>
             <p className="mt-6 max-w-[62ch] text-[16px] leading-7 text-[#a39d90]">
               Can models with 3B to 9B parameters actually work as agents? I built an evaluation
-              framework around that question: fourteen tasks, behavioral probes instead of vanity
+              framework around that question: forty-five tasks, behavioral probes instead of vanity
               accuracy, and every failure written down with the conditions that caused it. It is the
               project I point to first, because it shows how I work: reproduce first, explain second.
             </p>
