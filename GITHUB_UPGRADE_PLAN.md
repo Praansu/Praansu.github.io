@@ -121,6 +121,13 @@ a time. No fake metrics, no AI gloss.
   portfolio site (Vite + React, not Next.js), eco-verda, ParkX, SAR.
   Verified live on github.com/Praansu. Still pending from Day 9-10:
   Eco-Verda README screenshots.
+- Aviyaan Tech removal (Dec 26, user left the internship): profile README
+  rebuilt as tables with no Aviyaan mentions (755d1c8), stale template copy
+  .github/profile-README.md deleted (1124e7f), portfolio site updated
+  (635ea248, gh-pages 355313b, verified live bundle index-CuvZYIz3.js with
+  no Aviyaan text; flagship copy also corrected fourteen tasks to
+  forty-five). Background section now BSc at Islington + independent
+  builder only.
 - Ongoing: one small real commit per day minimum to rebuild the
   contribution graph honestly (no bursts).
 
