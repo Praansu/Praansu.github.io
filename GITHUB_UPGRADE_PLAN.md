@@ -169,9 +169,20 @@ Turn every repo into something a reviewer trusts in 60 seconds.
 - Day 6: vehicle-image-classifier confusion matrix figure + prediction
   screenshot; gitignore large model artifacts going forward.
 - Day 7: health-guard-ml and demand-predictor-ml results tables + one
-  key figure each at the top of the README.
+  key figure each at the top of the README. (Done Dec 26 as Day 6:
+  health already honest, SHAP embed added 6114571; demand leakage fix
+  and honest rerun ba0ee0a. Label corrected so the plan matches reality.)
 - Day 8: small-agent-reliability paper PDF built in CI, plus a documented
   reproducible subset rerun (commands, expected output, time taken).
+  (Done Dec 30, commit 25ba710: CI already existed and was green, but only
+  triggered on paper changes and left the PDF as a 90-day artifact. Now it
+  also triggers on figure changes and publishes to a rolling
+  paper-latest release, verified live with main.pdf. Required setting repo
+  workflow permissions to write, which they were not. Subset rerun is
+  code/run_subset.py: first task per category across all 8 categories,
+  llama3.2:3b greedy seed 42 on local Ollama, 4 of 8 passed in 263s.
+  DA-1 hit a real harness bug in the data tool and is recorded as a fail,
+  not hidden. REPRODUCE.md documents commands, table, and caveats.)
 - Day 9: Eco-Verda README screenshots of storefront, cart, order page.
 - Day 10: profile README refresh so it links the live Eco-Verda demo and
   the SAR results; contribution graph check.
