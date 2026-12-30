@@ -196,6 +196,13 @@ Turn every repo into something a reviewer trusts in 60 seconds.
   products still use eco.jpg), finish the seller dashboard (add/edit
   products, order list), product reviews if time allows. Stripe stays in
   demo mode until real test keys exist; copy must keep saying demo.
+  (Seller dashboard DONE Dec 30, commits 2bcaa36 + 45f7d6e: User.role
+  field, admin-only /seller with product add/edit/delete, category
+  create, revenue and order counts, all-orders list with manual status
+  controls, Seller header link for admins only. Schema pushed to Neon,
+  demo admin promoted, deployed dpl_CipFSYeirS45nR9D2XGt94Y5BZvA.
+  Verified live: created and deleted a test product through the real
+  form. Remaining in this sprint: real product photos, reviews.)
 - ParkX: simulator mode so the dashboard runs without an ESP32, seeded
   demo data, deployed dashboard demo if it holds up.
 - nnunet-road-cracks: standalone inference script + CLI, expected metrics
