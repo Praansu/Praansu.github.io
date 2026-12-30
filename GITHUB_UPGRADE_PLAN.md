@@ -184,6 +184,10 @@ Turn every repo into something a reviewer trusts in 60 seconds.
   DA-1 hit a real harness bug in the data tool and is recorded as a fail,
   not hidden. REPRODUCE.md documents commands, table, and caveats.)
 - Day 9: Eco-Verda README screenshots of storefront, cart, order page.
+  (Done Dec 30, commit 5d77c89: captured from the live demo after signing
+  in with the demo account. Storefront, cart, and a real demo order page
+  with the placed toast visible. README states live demo URL and demo
+  mode payments plainly. Phase 1 polish is now complete.)
 - Day 10: profile README refresh so it links the live Eco-Verda demo and
   the SAR results; contribution graph check.
 
