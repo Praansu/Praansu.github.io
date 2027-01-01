@@ -32,8 +32,8 @@ Last updated: Jan 2, 2027.
   verification, 20-test suite (pre-simulator), architecture diagram
   and real dashboard screenshot. Simulator mode added Jan 2027 so
   the full dashboard runs without hardware, later extended to
-  independent per-lot state with a dashboard lot picker
-  (34 tests total).
+  independent per-lot state with a dashboard lot picker, and lot
+  ownership scoping for operator keys (38 tests total).
   Proof: https://github.com/Praansu/ParkX
   Live simulator demo: https://parkx-rho.vercel.app
 

@@ -253,10 +253,14 @@ multi-tenant product (C1-C5 as originally specified):
   owner B's lots. (Started Jan 2, 2027: per-lot simulator state and
   the dashboard picker shipped first, commit fbeeb2f to ParkX,
   deployment dpl_CdmxgcqdUkNmsdMuJBH6m3SMiiye, suite 34 tests,
-  live isolation verified between main/downtown/riverside. Accounts,
-  owner scoping and Postgres remain for the next C1 slices; the
-  public lot list for the picker is deliberate demo behaviour,
-  documented in the ParkX README.)
+  live isolation verified between main/downtown/riverside. Owner
+  scoping shipped Jan 2, 2027 (commit cde1899): lots created via the
+  API are stamped with the creating operator, attendants list only
+  their own lots and see/cancel only their bookings, owner keys see
+  all; legacy/demo lots stay ownerless. Suite 38 tests. Remaining
+  C1: user accounts beyond operator keys and Postgres on the hosted
+  demo; the public lot list for the picker is deliberate demo
+  behaviour, documented in the ParkX README.)
 - C2 Hosted product (Q2): signup flow with seeded demo tenant,
   public per-lot status view, deployment docs.
 - C3 Commerce (Q2-Q3): per-lot pricing UI, test-mode Khalti/eSewa
