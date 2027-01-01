@@ -81,6 +81,32 @@ Tutorial tells that fail the bar: CRUD-only scope, no tests, no CI,
 no deployment, README claiming features the code does not have,
 unexplained demo-mode behaviour.
 
+## Human craft standard (added Jan 2, 2027, strict user directive)
+
+Nothing shipped may look AI-generated — code, commits, docs, design,
+or process. Review every diff as a skeptical hiring manager would:
+"Would a competent human engineer write this, commit this, ship this?"
+- Code reads hand-written: names from the domain, comments only
+  where a human would need them (why, not what), no boilerplate
+  padding, no over-abstraction, error messages in plain words.
+- Commits are plain lowercase sentences about the actual change
+  (existing style), sized like real work in irregular increments.
+  No templated messages, no emoji, no generated summaries pasted in.
+- READMEs sound like the author: specific numbers, named failures,
+  honest limitations. No marketing superlatives, no buzzword soup,
+  no identical template stamped across repos; each README may differ.
+- Design stays anti-template (see the banned list in
+  GITHUB_UPGRADE_PLAN.md): real content, asymmetry, specific details,
+  no perfect symmetry, no placeholder gloss.
+- Process is visible and honest: failures recorded (see the SAR
+  DA-1 harness bug), corrections made openly (see the Jan 2 2027
+  ParkX roadmap revision), verified-live claims only, dated entries.
+- Prefer creative, additive upgrades over cosmetic tweaks when a
+  choice exists: new capability, better demo, harder engineering.
+- Sunday review includes an anti-AI audit: skim the week's diffs,
+  commits, and READMEs; anything that reads generated gets rewritten
+  by hand before it ships further.
+
 ## Daily protocol (parallel slices)
 
 - 1 to 2 genuine commits per day from real work. No commit bombing,
@@ -106,7 +132,13 @@ multi-tenant product (C1-C5 as originally specified):
 - C1 Tenancy (Q1): owner accounts on the operator-key system, lots
   scoped to owners, dashboard lot picker, Postgres on the hosted
   demo, simulator per lot. Security tests: owner A cannot access
-  owner B's lots.
+  owner B's lots. (Started Jan 2, 2027: per-lot simulator state and
+  the dashboard picker shipped first, commit fbeeb2f to ParkX,
+  deployment dpl_CdmxgcqdUkNmsdMuJBH6m3SMiiye, suite 34 tests,
+  live isolation verified between main/downtown/riverside. Accounts,
+  owner scoping and Postgres remain for the next C1 slices; the
+  public lot list for the picker is deliberate demo behaviour,
+  documented in the ParkX README.)
 - C2 Hosted product (Q2): signup flow with seeded demo tenant,
   public per-lot status view, deployment docs.
 - C3 Commerce (Q2-Q3): per-lot pricing UI, test-mode Khalti/eSewa
