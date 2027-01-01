@@ -77,6 +77,11 @@ when ALL of these hold:
 - Portfolio row and profile line updated from verified state, and a
   bullet added to RESUME_EVIDENCE.md with its proof link.
 
+Finish-or-fold checkpoint: at each quarter review, any flagship that
+missed its phase exit criteria two quarters running gets scope-cut
+to the demoable core or folded back into maintenance. No zombie
+projects carrying resume claims they have not earned.
+
 Tutorial tells that fail the bar: CRUD-only scope, no tests, no CI,
 no deployment, README claiming features the code does not have,
 unexplained demo-mode behaviour.
