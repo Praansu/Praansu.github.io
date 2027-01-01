@@ -129,6 +129,119 @@ or process. Review every diff as a skeptical hiring manager would:
   real work, skip it. A gap is normal; a fake commit is worse.
 - Every slice ends deployed and verified where a demo exists.
 
+## How this gets executed (operating system, Jan 2, 2027)
+
+The roadmap above is WHAT. This section is HOW, so any future week
+can be audited against it.
+
+### The slice (unit of progress)
+One slice = one complete capability, sized to one focused sitting.
+A slice is not done until it ends with evidence: tests or build
+output, a locally exercised demo path (clicked or curled, not
+assumed), a plain commit, and a push. Visual work also needs
+screenshots at 1280px and 375px actually looked at. Larger phases
+are broken into slices in each track's quarter plan before work
+starts, not improvised mid-slice.
+
+### Standard slice workflow
+1. Re-read the repo's current state (git log/status, README claims)
+   — never trust memory over the working tree.
+2. State the slice's exit check in one line before writing code
+   (the test, build, request, or screenshot that proves it).
+3. Write the failing test or demo script first where the track
+   supports it (backend logic, APIs); for visual work, fix the
+   layout checklist first (hierarchy, overflow, banned patterns).
+4. Implement the smallest complete version, in the repo's existing
+   voice and patterns. New dependencies only when the slice needs
+   them, pinned in the lockfile/manifests.
+5. Run the full suite and build, not just the touched module.
+6. Exercise the real path: curl the endpoint, click the flow,
+   seed the demo state. Read the logs.
+7. Deploy if demo-facing; verify the live URL serves the new build
+   (bundle hash or endpoint response), not just that deploy exited 0.
+8. Commit with a plain lowercase sentence describing the actual
+   diff. Push. Update this roadmap's checkboxes at milestone
+   boundaries; RESUME_EVIDENCE.md on Sundays.
+
+### Quality gates by track type
+- Java (LedgerCore): mvn verify — unit tests every commit,
+  Testcontainers integration tests in CI verify runs.
+- Python services (ParkX, sar-eval): full pytest suite, plus one
+  live curl of every touched endpoint.
+- Web (Himalaya, portfolio): build passes, zero console errors,
+  screenshots at 1280/375 inspected, reduced-motion path checked,
+  banned-pattern grep clean (no glass, no gradient text, no glow).
+- Docs-only slices: every edited link and command actually run or
+  fetched once. Docs that were not executed do not ship.
+
+### Anti-AI process (auditable habits, not intentions)
+- Code is written in the session, shaped to each repo's existing
+  idioms; no pasted boilerplate blocks, no comment walls repeating
+  the code, no invented helper layers "for completeness."
+- Numbers in docs come from tool output pasted from the run that
+  produced them (test counts, timings, bundle hashes), never from
+  memory or estimation.
+- READMEs are edited in place. Whole-file regeneration is avoided;
+  a README that suddenly changes voice is a failed review.
+- Failures, wrong turns, and corrections get a dated line in the
+  relevant repo or this roadmap the same day (precedent: SAR DA-1
+  harness bug, the Jan 2 ParkX roadmap correction).
+- Commit sizes stay irregular and human: a typo fix is its own
+  commit, a feature is a few. No anniversary-perfect sequences.
+- Sunday anti-AI audit: skim the week's diffs and READMEs; rewrite
+  anything that reads generated before it spreads further.
+
+### Sequencing logic (why this order)
+- Q1 starts with foundations that unblock everything else:
+  LedgerCore L0 (public repo + CI rhythm), Himalaya H1 (deployable
+  visual slice early, while motivation is high), ParkX Cloud C1
+  accounts (the per-lot simulator slice already shipped Jan 2 is
+  the on-ramp). Existing-repo polish fills Thursdays so no repo
+  goes stale while flagships absorb the week.
+- Dependencies respected: LedgerCore AI phases wait for L1-L3
+  persistence/security/reconciliation; Himalaya chapters wait for
+  the terrain surviving H1 screenshots; Cloud commerce waits for
+  tenancy. Nothing is demoed ahead of its evidence.
+- Blocked slices swap, never stall the week: if a slice needs a
+  user asset (photos, Stripe keys, footage choice, Ollama running),
+  the need goes on one batched Sunday ask list (max 3 items), and
+  the next slice in queue is taken instead. Blockers older than
+  two weeks get scope-cut at the quarterly review.
+
+### First 14 days (starting queue, in order)
+1. LedgerCore L0: finish entities/Flyway/tests/README, Maven
+   wrapper, mvn test green, public repo pushed. Evidence: CI green
+   on first push.
+2. Himalaya H1: terrain v1, hero, chapters 1-2 (Kathmandu, Middle
+   Hills), altimeter rail. Evidence: build + 1280/375 screenshots.
+3. ParkX Cloud C1: lot ownership on existing operator keys (lots
+   gain an owner; owner-scoped CRUD; demo lots stay ownerless and
+   simulator-editable). Evidence: scoping tests + live demo still
+   works keyless in simulator mode.
+4. nnU-Net CLI skeleton: predict command on a user-supplied
+   checkpoint, honest docs about what is not in the repo. Evidence:
+   CLI runs on a tiny fixture checkpoint produced in-test.
+5. LedgerCore L1: accounts + transfer API with idempotency.
+   Evidence: Testcontainers tests green in CI.
+6. Himalaya H2: remaining chapters, snowline progression,
+   reduced-motion path. Evidence: full-page screenshots.
+7. ai-research-agent + pdf-chat-rag robustness fixes (empty PDF,
+   provider error paths), each with a regression test or recorded
+   before/after run.
+8. ParkX Cloud C1b: Postgres on the hosted demo (Neon), demo data
+   survives cold starts. Evidence: seeded lot state persists
+   across a fresh deployment.
+Days 9-14 repeat the rotation at the next slice of each track,
+chosen at the first Sunday review from what actually shipped.
+
+### Measures (reviewed monthly, reported quarterly)
+- Slices shipped vs planned; CI green rate on flagship repos.
+- Deployed increments per month (target: at least 2-3 across
+  tracks, quality over count).
+- Evidence log entries added; zero resume claims without links.
+- Blockers carried over two weeks (target: zero; cut or escalate
+  to the user ask list).
+
 ## Track A: ParkX Cloud SaaS
 
 Why: ParkX already has firmware, backend, payments state machine,
