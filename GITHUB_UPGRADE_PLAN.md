@@ -205,6 +205,18 @@ Turn every repo into something a reviewer trusts in 60 seconds.
   form. Remaining in this sprint: real product photos, reviews.)
 - ParkX: simulator mode so the dashboard runs without an ESP32, seeded
   demo data, deployed dashboard demo if it holds up.
+  (DONE Jan 2 2027, commit 22ba1f2. PREDICT_PARK_SIMULATE=1 runs the
+  whole dashboard on virtual sensor data: parking_backend/simulator.py
+  with fill/clear/gate/occupy/free/reset actions, same /api/status shape
+  as real hardware, amber banner in the UI says simulation is on.
+  POST /api/simulate/seed loads the demo state (all bays full, gate
+  open). 10 new tests, full suite 30 passed. Deployed live at
+  https://parkx.vercel.app (Vercel Python function, simulator forced on;
+  SQLite resets on cold start, stated in the README). Verified in
+  browser: 0/3 free, occupied bays, LCD emulator showing gate open.
+  README gained a Running without hardware section and the live demo
+  link. Deployed dashboard demo now exists, so the Phase 3 ParkX item
+  shrinks to ESP32 photos only.)
 - nnunet-road-cracks: standalone inference script + CLI, expected metrics
   table from a documented real run, sample predictions folder.
 - vehicle-image-classifier: honest eval notes (self-labelled 400 images,
