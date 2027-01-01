@@ -52,7 +52,7 @@ const WORK = [
   {
     n: "04",
     title: "Vehicle Image Classifier",
-    desc: "ResNet-18 classifying bus, car, motorcycle and truck at around 90% on a 400-image set I labelled myself. Served behind FastAPI and containerized with Docker.",
+    desc: "ResNet-18 classifying bus, car, motorcycle and truck over a 399-image set I labelled myself. Re-evaluating the released weights honestly put it at 50.4% overall, not the flattering number from the original split. Served behind FastAPI and containerized with Docker.",
     stack: ["PyTorch", "ResNet-18", "FastAPI", "Docker"],
     year: "2024",
     url: "https://github.com/Praansu/vehicle-image-classifier",
@@ -60,10 +60,11 @@ const WORK = [
   {
     n: "05",
     title: "ParkX",
-    desc: "Smart parking across ESP32 hardware, a FastAPI backend and a dashboard. Local Ollama chatbot with Groq fallback, guardrailed to parking questions. Includes a test suite.",
-    stack: ["ESP32", "FastAPI", "Ollama", "Tests"],
+    desc: "Smart parking across ESP32 hardware, a FastAPI backend and a dashboard, with test-mode payments and a test suite. Runs in simulator mode without hardware, and the demo is live.",
+    stack: ["ESP32", "FastAPI", "Simulator", "Tests"],
     year: "2024",
     url: "https://github.com/Praansu/ParkX",
+    demo: "https://parkx-rho.vercel.app",
   },
   {
     n: "06",
@@ -92,10 +93,11 @@ const WORK = [
   {
     n: "09",
     title: "Eco-Verda",
-    desc: "A full stack eco commerce app built to learn Next.js properly. Auth, cart, orders and Stripe payments, with URL synced search and sorts.",
+    desc: "A full stack eco commerce app built to learn Next.js properly. Auth, database cart, orders, an admin seller dashboard, and Stripe checkout running in demo mode. The demo is live; no real payment is taken.",
     stack: ["Next.js", "TypeScript", "Prisma", "Stripe"],
     year: "2025",
     url: "https://github.com/Praansu/eco-verda",
+    demo: "https://eco-verda.vercel.app",
   },
 ]
 
@@ -228,18 +230,25 @@ export default function App() {
           <ol className="mt-10 border-t border-[rgba(236,231,221,0.13)]">
             {WORK.map((p) => (
               <motion.li key={p.n} {...fadeUp}>
-                <a href={p.url} target="_blank" rel="noreferrer" className="work-row group grid grid-cols-12 items-start gap-x-4 gap-y-2 border-b border-[rgba(236,231,221,0.13)] px-2 py-7 sm:px-4" aria-label={`${p.title} on GitHub, opens in new tab`}>
+                <div className="work-row group grid grid-cols-12 items-start gap-x-4 gap-y-2 border-b border-[rgba(236,231,221,0.13)] px-2 py-7 sm:px-4">
                   <span className="col-span-2 pt-2 font-mono text-[11px] font-bold tracking-[0.16em] text-[#c8a24a] sm:col-span-1">{p.n}</span>
-                  <span className="col-span-10 sm:col-span-7">
+                  <a href={p.url} target="_blank" rel="noreferrer" className="col-span-10 sm:col-span-7" aria-label={`${p.title} on GitHub, opens in new tab`}>
                     <span className="row-title block text-[24px] font-semibold leading-tight tracking-[-0.01em] sm:text-[30px]">{p.title}</span>
                     <span className="mt-2 block max-w-[60ch] text-[14px] leading-6 text-[#a39d90]">{p.desc}</span>
                     <span className="mt-3 block font-mono text-[10px] uppercase tracking-[0.12em] text-[#6f6a5f]">{p.stack.join(" · ")}</span>
-                  </span>
-                  <span className="col-span-8 col-start-3 flex items-center gap-3 sm:col-span-4 sm:col-start-9 sm:justify-end">
+                  </a>
+                  <span className="col-span-8 col-start-3 flex flex-wrap items-center gap-x-4 gap-y-2 sm:col-span-4 sm:col-start-9 sm:justify-end">
                     <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6f6a5f]">{p.year}</span>
-                    <ArrowUpRight className="row-arrow h-5 w-5" aria-hidden />
+                    <a href={p.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#a39d90] transition-colors hover:text-[#c8a24a]" aria-label={`${p.title} on GitHub, opens in new tab`}>
+                      GitHub <ArrowUpRight className="row-arrow h-4 w-4" aria-hidden />
+                    </a>
+                    {p.demo && (
+                      <a href={p.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#c8a24a] transition-colors hover:text-[#ece7dd]" aria-label={`${p.title} live demo, opens in new tab`}>
+                        Live demo <ArrowUpRight className="h-4 w-4" aria-hidden />
+                      </a>
+                    )}
                   </span>
-                </a>
+                </div>
               </motion.li>
             ))}
           </ol>
@@ -272,7 +281,7 @@ export default function App() {
             </div>
             <p className="mt-6 max-w-[52ch] text-[14px] leading-6 text-[#a39d90]">
               Stack, in practice: Python, PyTorch, XGBoost, scikit-learn, SHAP, ChromaDB,
-              LangChain, FastAPI, Docker, ESP32, Next.js, TypeScript, Prisma, Pandas, QGIS.
+              FastAPI, Docker, ESP32, Next.js, TypeScript, Prisma, Pandas, QGIS.
             </p>
           </motion.div>
         </section>
@@ -301,7 +310,7 @@ export default function App() {
         <footer className="border-t border-[rgba(236,231,221,0.13)] pb-10 pt-8">
           <p aria-hidden className="select-none text-[15vw] font-bold leading-[0.85] tracking-[-0.03em] text-[rgba(236,231,221,0.07)] lg:text-[170px]">PRAANSU</p>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.14em] text-[#6f6a5f]">
-            <span>© 2026 Praansu Karmacharya</span>
+            <span>© 2027 Praansu Karmacharya</span>
             <span className="hidden sm:inline">Kathmandu · React · Source on GitHub</span>
             <a href="#" className="inline-flex items-center gap-1.5 transition-colors hover:text-[#c8a24a]" aria-label="Back to top">
               Top <ArrowUp className="h-3.5 w-3.5" aria-hidden />

@@ -205,18 +205,36 @@ Turn every repo into something a reviewer trusts in 60 seconds.
   form. Remaining in this sprint: real product photos, reviews.)
 - ParkX: simulator mode so the dashboard runs without an ESP32, seeded
   demo data, deployed dashboard demo if it holds up.
-  (DONE Jan 2 2027, commit 22ba1f2. PREDICT_PARK_SIMULATE=1 runs the
-  whole dashboard on virtual sensor data: parking_backend/simulator.py
-  with fill/clear/gate/occupy/free/reset actions, same /api/status shape
-  as real hardware, amber banner in the UI says simulation is on.
-  POST /api/simulate/seed loads the demo state (all bays full, gate
-  open). 10 new tests, full suite 30 passed. Deployed live at
-  https://parkx.vercel.app (Vercel Python function, simulator forced on;
-  SQLite resets on cold start, stated in the README). Verified in
-  browser: 0/3 free, occupied bays, LCD emulator showing gate open.
-  README gained a Running without hardware section and the live demo
-  link. Deployed dashboard demo now exists, so the Phase 3 ParkX item
-  shrinks to ESP32 photos only.)
+  (DONE Jan 2 2027, commit 37f5f58 to Praansu/ParkX. PARKX_SIMULATE=1
+  (PREDICT_PARK_SIMULATE also accepted) skips Blynk polling and
+  parking_backend/simulator.py publishes virtual snapshots in the same
+  shape as real hardware. /api/status gains simulation:true and
+  source:simulation; actions fill/clear/gate/occupy/free/entry/exit/
+  gate_off/reset via POST /api/simulate, POST /api/simulate/seed loads
+  the demo state (bay 1 and 3 occupied, bay 2 free, gate open). The
+  simulate endpoints are open only in simulator mode; with it off the
+  owner-key guard still applies. 9 new tests in tests/test_simulator.py,
+  full suite 29 passed. Deployed live at https://parkx-rho.vercel.app
+  (deployment dpl_5BemfbH8gAwhkNaQauGS5TLxekRx; the plain
+  parkx.vercel.app name is unavailable to this account, so Vercel
+  assigned parkx-rho. api/index.py forces simulator mode with SQLite
+  in /tmp, so demo data resets on cold start and the seed reapplies;
+  README states this. Note: no catch-all rewrite in vercel.json by
+  design, Vercel FastAPI routing uses the original paths and a rewrite
+  to /api/index.py 404s every route.) Verified live in browser:
+  seeded 1/3 free, gate open, amber simulator banner and chip visible.
+  README gained a Running without hardware section,
+  docs/simulated-dashboard.png screenshot, and the live demo link;
+  repo homepage set to the demo URL. Portfolio rows corrected the
+  same day (vehicle classifier to the measured 50.4%, ParkX guardrail
+  claim removed and simulator demo linked, Eco-Verda demo-mode wording
+  and live demo linked, LangChain dropped from the stack line), built
+  as index-BruBQiNL.js and verified live on praansu.github.io
+  (gh-pages 789c903). Deployed dashboard demo now exists, so the
+  Phase 3 ParkX item shrinks to ESP32 photos only. This entry replaces
+  an earlier Jan 2 note that claimed the sprint done before the code
+  had landed; everything above was re-verified against the repos and
+  the live sites.)
 - nnunet-road-cracks: standalone inference script + CLI, expected metrics
   table from a documented real run, sample predictions folder.
 - vehicle-image-classifier: honest eval notes (self-labelled 400 images,
