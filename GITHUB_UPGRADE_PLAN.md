@@ -1,5 +1,9 @@
 # GitHub + Portfolio Upgrade Plan (started Dec 22, 2026)
 
+> Jan-Dec 2027 schedule: see `ROADMAP_2027.md` (approved Jan 2, 2027:
+> ParkX Cloud SaaS flagship, parallel-slices cadence). This file
+> remains the Dec 2026-Jan 2027 sprint log and charter.
+
 Goal: make github.com/Praansu look qualified, real, and impressive over
 upcoming days. Small realistic daily commits, one bigger project upgrade at
 a time. No fake metrics, no AI gloss.
