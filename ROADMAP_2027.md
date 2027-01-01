@@ -281,9 +281,23 @@ facts per chapter, no stock-photo slideshow, no generic template.
 - H1 (Q1): scaffold (done: direction organic-soft, deps installed,
   plugin-react pin fixed), terrain shader v1, hero + first two
   chapters, altimeter rail, build + screenshots at 1280/375 clean.
-- H2 (Q1-Q2): remaining chapters, snowline/fog progression, chapter
-  reveals via line-mask IntersectionObserver (never whileInView on
-  the translated span), reduced-motion path, mobile pass.
+  (DONE Jan 2, 2027, ahead of the split: all five chapters landed in
+  H1, commit 09b1c0a to Praansu/himalaya-ascent, live at
+  https://himalaya-ascent.vercel.app. Verified live: altimeter 1,400 m
+  at top and 8,627 m at the summit chapter, console clean, desktop
+  screenshots at ~1280px inspected. Two honest leftovers: the 375px
+  visual check could not be captured (headless Edge produced no
+  file; breakpoints reviewed, device pass pending), and the bundle
+  is 895 kB minified (Three.js) pending code-split. A ScrollTrigger
+  progress source stuck under Lenis and was replaced with a
+  deterministic scroll computation; the reduced-motion path was
+  fixed to track scroll 1:1 without gliding after screenshots
+  caught it frozen at a wrong altitude.)
+- H2 (Q1-Q2): polish pass formerly planned for remaining chapters —
+  now: GSAP chapter parallax integrated without breaking the
+  altimeter's truth, Three.js chunk code-split, snowline/fog
+  refinement, real 375px device check, mobile pass. Chapter reveals
+  stay on the line-mask IntersectionObserver pattern.
 - H3 (Q2): deployed v1.0 (Vercel), README case study with stack and
   techniques, performance budget noted (pixel ratio cap, pause when
   hidden), tagged release.

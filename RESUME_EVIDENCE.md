@@ -51,6 +51,15 @@ Last updated: Jan 2, 2027.
   Transfer API and AI layer are later roadmap milestones, not yet
   shipped. Proof: https://github.com/Praansu/ledgercore
 
+- Himalaya Ascent (creative web flagship): scroll-driven Three.js
+  terrain journey from Kathmandu (1,400 m) to Everest (8,848 m),
+  five fact-checked chapters, live altimeter rail tied to scroll,
+  Organic Soft direction, deployed and verified live Jan 2, 2027.
+  Honest pending items: 375px device visual check, bundle
+  code-split (895 kB minified today).
+  Proof: https://github.com/Praansu/himalaya-ascent
+  Live: https://himalaya-ascent.vercel.app
+
 - AI Research Agent + PDF Chat RAG: custom agent loop (no LangChain)
   routing between ChromaDB documents and web search with streamed
   tool calls; PDF upload-to-cited-answer RAG with SSE. Demo GIFs in
@@ -73,9 +82,9 @@ Last updated: Jan 2, 2027.
 
 ## In development (not resume claims yet)
 
-- Himalaya Ascent (WebGL scroll experience): scaffold and libraries
-  installed Jan 2, 2027; experience build in progress. Add bullet
-  only after deployed v1 with screenshots.
+- Himalaya Ascent polish (roadmap H2): GSAP parallax integration,
+  bundle code-split, real 375px device check. No new claims until
+  each lands.
 - LedgerCore transfer API, security, reconciliation console and AI
   layer: roadmap milestones (L1-L4, AI-1/AI-2), not yet built. Add
   quantified claims only as each lands.
