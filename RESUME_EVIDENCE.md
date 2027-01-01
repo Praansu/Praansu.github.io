@@ -44,6 +44,13 @@ Last updated: Jan 2, 2027.
   ratings. Proof: https://github.com/Praansu/eco-verda
   Live demo: https://eco-verda.vercel.app
 
+- LedgerCore foundation (Java payment ledger): double-entry domain
+  rules (balanced journals, exact-money postings), Flyway Postgres
+  schema with idempotency uniqueness, Docker Compose stack, CI
+  verify green (8 unit + 2 integration tests against real Postgres).
+  Transfer API and AI layer are later roadmap milestones, not yet
+  shipped. Proof: https://github.com/Praansu/ledgercore
+
 - AI Research Agent + PDF Chat RAG: custom agent loop (no LangChain)
   routing between ChromaDB documents and web search with streamed
   tool calls; PDF upload-to-cited-answer RAG with SSE. Demo GIFs in
@@ -69,9 +76,9 @@ Last updated: Jan 2, 2027.
 - Himalaya Ascent (WebGL scroll experience): scaffold and libraries
   installed Jan 2, 2027; experience build in progress. Add bullet
   only after deployed v1 with screenshots.
-- LedgerCore (Java payment ledger + AI): foundation drafted
-  locally, paused at scaffold stage Jan 2, 2027. Add bullet only
-  after public repo, green mvn test/verify, and first release.
+- LedgerCore transfer API, security, reconciliation console and AI
+  layer: roadmap milestones (L1-L4, AI-1/AI-2), not yet built. Add
+  quantified claims only as each lands.
 - ParkX Cloud (multi-lot SaaS): roadmap approved Jan 2, 2027;
   C1 tenancy not yet started. Add bullet only after hosted
   accounts/lot scoping ships.

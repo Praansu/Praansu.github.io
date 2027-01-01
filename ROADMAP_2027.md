@@ -300,7 +300,12 @@ with model, confidence, and timestamp; humans approve resolutions.
 - L0 (Q1): finish foundation already drafted locally (pom, domain
   rules: balanced journals, exact-money postings), Maven wrapper
   committed, domain tests green, public repo pushed. Exit: mvn test
-  green from a clean clone following the README.
+  green from a clean clone following the README. (Done Jan 2, 2027:
+  commits b81f82d..46c6308, public repo Praansu/ledgercore, CI run
+  53187703410 green — 8 domain tests locally and in CI, 2 persistence
+  tests against a Postgres service. The CI runner has no Docker, so
+  Testcontainers was replaced with a service container; Flyway and
+  entity column types aligned for Hibernate schema validation.)
 - L1 (Q1-Q2): persistence (JPA entities, Flyway V1), accounts and
   transfer API with idempotency keys, OpenAPI docs, Testcontainers
   integration tests in CI (mvn verify).
