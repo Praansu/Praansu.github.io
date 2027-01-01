@@ -137,6 +137,43 @@ a time. No fake metrics, no AI gloss.
   when features land).
 - No em-dashes in portfolio copy.
 
+## Production-scale charter (added Jan 2, 2027, user direction)
+
+From now on "done" for a repo means production-grade, not demo-grade.
+A project counts as proper level only when all of these hold:
+- Runs live somewhere public (demo URL) or installs and runs from a
+  clean clone with documented commands; no dead links.
+- Automated tests in CI, green on every push (or a documented,
+  reproducible run where live services are required, stated plainly).
+- Honest README: real architecture, real numbers, limitations named,
+  demo mode and test mode labelled wherever they apply.
+- Auth and security basics where relevant (no open operator endpoints
+  on real-data servers, secrets only via env, webhooks verified).
+- Versioned release (tag plus changelog) for packaged tools.
+- Portfolio and profile copy match repo state exactly; a claim with
+  no repo evidence behind it does not ship.
+
+Flagship tracks under this charter:
+- A. small-agent-reliability -> sar-eval toolkit. DONE Jan 2 2027:
+  v0.2.0 (commit b2dc69a plus GitHub release), 11 CLI tests in CI,
+  stdlib core with eval extras for model runs. Remaining: recorded
+  `sar-eval run` subset rerun output once Ollama is running on the
+  dev machine (verified not running Jan 2; CLI exits 2 with a clear
+  message until then), paper polish.
+- B. eco-verda -> production commerce. Done so far: live demo, seller
+  dashboard, reviews (commit dccb0b2 Jan 2 2027, deployment
+  dpl_73DZpbBAeeJAHDHF6ib1ms3bNYva; full post/edit/delete cycle
+  verified in browser locally, guest prompt verified live). Remaining:
+  real product photos for the 8 placeholder products, Stripe test keys
+  (user-owned step), order emails if time allows.
+- C. ParkX -> production demo. Simulator plus live demo DONE Jan 2
+  2027 (see Phase 2 entry). Remaining: ESP32 photos (Phase 3),
+  graceful chatbot reply on the hosted demo when Ollama and Groq are
+  both unavailable.
+- D. RoadWatch Kathmandu (Phase 3 candidate, not started): blocked on
+  real weights and dataset decisions. No fabricated detections; only
+  build once a documented real predictions dataset exists.
+
 ## Long-term roadmap (written Dec 24, 2026)
 
 Goal: by end of February 2027 the profile reads as one consistent story:
@@ -202,7 +239,12 @@ Turn every repo into something a reviewer trusts in 60 seconds.
   controls, Seller header link for admins only. Schema pushed to Neon,
   demo admin promoted, deployed dpl_CipFSYeirS45nR9D2XGt94Y5BZvA.
   Verified live: created and deleted a test product through the real
-  form. Remaining in this sprint: real product photos, reviews.)
+  form. Reviews DONE Jan 2 2027 (dccb0b2): signed-in users post, update
+  or delete their one review per product, average rating on the product
+  page. Verified end to end in browser (post 5 stars, edit to 4 stars
+  as an upsert still one review, delete clean) and deployed
+  dpl_73DZpbBAeeJAHDHF6ib1ms3bNYva, guest prompt verified live.
+  Remaining in this sprint: real product photos.)
 - ParkX: simulator mode so the dashboard runs without an ESP32, seeded
   demo data, deployed dashboard demo if it holds up.
   (DONE Jan 2 2027, commit 37f5f58 to Praansu/ParkX. PARKX_SIMULATE=1
@@ -250,6 +292,7 @@ Build on top of existing strengths, pick two, finish them properly:
 2. Small-agent eval toolkit: package the SAR harness as an installable
    local CLI with a generated results table, so anyone can rerun the
    benchmark subset. Turns a paper repo into a tool other people use.
+   (DONE Jan 2 2027 as sar-eval v0.2.0, see charter track A.)
 3. ParkX live demo: the simulator dashboard from Phase 2 deployed, with
    photos of the real ESP32 setup in the README.
 Eco-Verda seller dashboard completion is the fallback if a build stalls.

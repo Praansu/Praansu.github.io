@@ -93,7 +93,7 @@ const WORK = [
   {
     n: "09",
     title: "Eco-Verda",
-    desc: "A full stack eco commerce app built to learn Next.js properly. Auth, database cart, orders, an admin seller dashboard, and Stripe checkout running in demo mode. The demo is live; no real payment is taken.",
+    desc: "A full stack eco commerce app built to learn Next.js properly. Auth, database cart, orders, product reviews with average ratings, an admin seller dashboard, and Stripe checkout running in demo mode. The demo is live; no real payment is taken.",
     stack: ["Next.js", "TypeScript", "Prisma", "Stripe"],
     year: "2025",
     url: "https://github.com/Praansu/eco-verda",
@@ -212,6 +212,8 @@ export default function App() {
               framework around that question: forty-five tasks, behavioral probes instead of vanity
               accuracy, and every failure written down with the conditions that caused it. It is the
               project I point to first, because it shows how I work: reproduce first, explain second.
+              The harness now ships as sar-eval, an installable CLI (v0.2.0) with tests and CI:
+              list tasks, run the documented subset, render comparison tables.
             </p>
             <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#6f6a5f]">Python · LLM evaluation · Tool-calling · CI · MIT licensed</p>
             <a href="https://github.com/Praansu/small-agent-reliability" target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full border border-[rgba(236,231,221,0.25)] px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] transition-colors hover:border-[#c8a24a] hover:text-[#c8a24a]">
